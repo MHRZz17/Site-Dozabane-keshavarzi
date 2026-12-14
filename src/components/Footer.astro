@@ -1,0 +1,129 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { ui, otherLang, switchLangPath, route } from '../i18n/ui';
+import type { Lang } from '../i18n/ui';
+import { categories } from '../data/products';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = ui[lang];
+const target = otherLang(lang);
+const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const targetHref = switchLangPath(pathname, target);
+
+const quickLinks = [
+  { href: route(lang), label: copy.nav.home },
+  { href: route(lang, 'about'), label: copy.nav.about },
+  { href: route(lang, 'products'), label: copy.nav.products },
+  { href: route(lang, 'contact'), label: copy.nav.contact },
+];
+---
+<footer class="bg-forest-deep text-cream">
+  <div class="container-page py-16 lg:py-20">
+    <div class="grid gap-12 lg:grid-cols-[1.5fr_0.8fr_1fr_1.2fr] lg:gap-10">
+      <div>
+        <Logo lang={lang} variant="light" />
+        <p class="mt-6 max-w-sm text-sm leading-relaxed text-cream/70">
+          {copy.footer.about}
+        </p>
+        <p class="mt-6 inline-flex items-center gap-2 rounded-full border border-cream/15 px-3 py-1.5 text-xs text-cream/70">
+          <Icon name="leaf" class="size-3.5 text-olive-soft" />
+          {copy.footer.madeIn}
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-medium uppercase tracking-[0.16em] text-cream/50">
+          {copy.footer.linksTitle}
+        </h2>
+        <ul class="mt-5 space-y-3 text-sm">
+          {
+            quickLinks.map((link) => (
+              <li>
+                <a href={link.href} class="text-cream/80 transition-colors hover:text-cream">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-medium uppercase tracking-[0.16em] text-cream/50">
+          {copy.footer.productsTitle}
+        </h2>
+        <ul class="mt-5 space-y-3 text-sm">
+          {
+            categories.map((category) => (
+              <li>
+                <a
+                  href={route(lang, `products/${category.slug}`)}
+                  class="text-cream/80 transition-colors hover:text-cream"
+                >
+                  {category.name[lang]}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-medium uppercase tracking-[0.16em] text-cream/50">
+          {copy.footer.contactTitle}
+        </h2>
+        <ul class="mt-5 space-y-4 text-sm">
+          <li class="flex items-start gap-3">
+            <Icon name="phone" class="mt-0.5 size-4 shrink-0 text-olive-soft" />
+            <a href={`tel:${copy.site.phoneHref}`} class="text-cream/85 hover:text-cream" dir="ltr">
+              {copy.site.phoneDisplay}
+            </a>
+          </li>
+          <li class="flex items-start gap-3">
+            <Icon name="mail" class="mt-0.5 size-4 shrink-0 text-olive-soft" />
+            <a href={`mailto:${copy.site.email}`} class="break-all text-cream/85 hover:text-cream" dir="ltr">
+              {copy.site.email}
+            </a>
+          </li>
+          <li class="flex items-start gap-3">
+            <Icon name="pin" class="mt-0.5 size-4 shrink-0 text-olive-soft" />
+            <span class="text-cream/75">{copy.site.address}</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <Icon name="clock" class="mt-0.5 size-4 shrink-0 text-olive-soft" />
+            <span class="text-cream/75">{copy.site.hours}</span>
+          </li>
+        </ul>
+        <a
+          href={copy.site.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-5 inline-flex items-center gap-2 rounded-full border border-cream/20 px-4 py-2 text-sm text-cream/85 transition-colors hover:border-cream/40 hover:text-cream"
+        >
+          <Icon name="whatsapp" class="size-4" />
+          {copy.common.whatsapp}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-cream/10">
+    <div class="container-page flex flex-col items-start justify-between gap-3 py-6 text-xs text-cream/50 sm:flex-row sm:items-center">
+      <p>{copy.footer.copyright}</p>
+      <a
+        href={targetHref}
+        hreflang={target}
+        lang={target}
+        class="inline-flex items-center gap-1.5 text-cream/60 transition-colors hover:text-cream"
+      >
+        <Icon name="globe" class="size-3.5" />
+        {copy.common.langName}
+      </a>
+    </div>
+  </div>
+</footer>
