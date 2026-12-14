@@ -1,0 +1,299 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { ui, route } from '../../i18n/ui';
+import type { Lang } from '../../i18n/ui';
+import { breadcrumbSchema, localBusinessSchema } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'fa' } }, { params: { lang: 'en' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const copy = ui[lang];
+const t = copy.contact;
+
+const crumbs = [
+  { name: copy.common.home, path: route(lang) },
+  { name: copy.nav.contact, path: route(lang, 'contact') },
+];
+---
+<BaseLayout
+  lang={lang}
+  title={copy.seo.contact.title}
+  description={copy.seo.contact.description}
+  jsonLd={[breadcrumbSchema(lang, crumbs), localBusinessSchema(lang)]}
+>
+  <section class="border-b border-sand/60 bg-cream-dark/30">
+    <div class="container-page pt-8">
+      <Breadcrumbs lang={lang} items={crumbs} />
+    </div>
+    <div class="container-page pb-12 pt-10 lg:pb-16">
+      <p class="eyebrow">
+        <span class="inline-block h-px w-6 bg-clay" aria-hidden="true"></span>
+        {t.hero.eyebrow}
+      </p>
+      <h1 class="mt-4 max-w-3xl text-[2.3rem] font-bold leading-[1.35] text-forest-deep sm:text-5xl sm:leading-[1.2]">
+        {t.hero.title}
+      </h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{t.hero.lead}</p>
+    </div>
+  </section>
+
+  <section class="container-page py-14 sm:py-20">
+    <div class="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
+      <!-- Form -->
+      <div id="form" class="rounded-[1.75rem] border border-sand/80 bg-[#fffdf7] p-6 sm:p-9">
+        <h2 class="text-2xl font-bold text-forest-deep">{t.form.title}</h2>
+        <p class="mt-2 text-sm text-muted">{t.form.lead}</p>
+
+        <div
+          id="form-status"
+          class="mt-5 hidden rounded-xl border px-4 py-3 text-sm"
+          role="status"
+          aria-live="polite"
+        >
+        </div>
+
+        <form
+          class="mt-7 grid gap-5 sm:grid-cols-2"
+          action="/contact.php"
+          method="post"
+          data-contact-form
+        >
+          <input type="hidden" name="lang" value={lang} />
+          <input type="hidden" name="return" value={`/${lang}/contact/`} />
+          <div class="absolute -start-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+            <label for="website-field">{t.form.honeypot}</label>
+            <input id="website-field" type="text" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div>
+            <label for="name" class="mb-1.5 block text-sm font-medium text-forest-deep">
+              {t.form.name} <span class="text-clay" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              required
+              maxlength="120"
+              autocomplete="name"
+              class="form-input"
+            />
+          </div>
+
+          <div>
+            <label for="phone" class="mb-1.5 block text-sm font-medium text-forest-deep">
+              {t.form.phone} <span class="text-clay" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              required
+              maxlength="30"
+              autocomplete="tel"
+              dir="ltr"
+              class="form-input"
+            />
+          </div>
+
+          <div>
+            <label for="email" class="mb-1.5 block text-sm font-medium text-forest-deep">
+              {t.form.email}
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              maxlength="160"
+              autocomplete="email"
+              dir="ltr"
+              class="form-input"
+            />
+          </div>
+
+          <div>
+            <label for="subject" class="mb-1.5 block text-sm font-medium text-forest-deep">
+              {t.form.subject} <span class="text-clay" aria-hidden="true">*</span>
+            </label>
+            <select id="subject" name="subject" required class="form-input">
+              {t.form.subjects.map((subject) => <option value={subject}>{subject}</option>)}
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="message" class="mb-1.5 block text-sm font-medium text-forest-deep">
+              {t.form.message} <span class="text-clay" aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              required
+              maxlength="4000"
+              class="form-input resize-y"></textarea>
+          </div>
+
+          <div class="sm:col-span-2 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-xs leading-relaxed text-muted">{t.form.privacy}</p>
+            <button
+              type="submit"
+              class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-forest px-6 py-3.5 text-sm font-medium text-cream transition-colors hover:bg-forest-deep"
+            >
+              {t.form.submit}
+              <Icon name="arrow" class="icon-directional size-4" />
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Channels -->
+      <div class="space-y-5">
+        <div class="rounded-[1.5rem] border border-sand/80 bg-[#fffdf7] p-6">
+          <h2 class="text-lg font-bold text-forest-deep">{t.channels.title}</h2>
+          <p class="mt-1.5 text-sm text-muted">{t.channels.lead}</p>
+
+          <ul class="mt-6 space-y-4">
+            <li>
+              <a href={`tel:${copy.site.phoneHref}`} class="group flex items-start gap-3">
+                <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-forest/8 text-forest">
+                  <Icon name="phone" class="size-4.5" />
+                </span>
+                <span>
+                  <span class="block text-xs text-muted">{copy.common.phone}</span>
+                  <span class="block text-sm font-medium text-forest-deep group-hover:text-clay" dir="ltr">
+                    {copy.site.phoneDisplay}
+                  </span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${copy.site.email}`} class="group flex items-start gap-3">
+                <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-forest/8 text-forest">
+                  <Icon name="mail" class="size-4.5" />
+                </span>
+                <span>
+                  <span class="block text-xs text-muted">{copy.common.email}</span>
+                  <span class="block break-all text-sm font-medium text-forest-deep group-hover:text-clay" dir="ltr">
+                    {copy.site.email}
+                  </span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a
+                href={copy.site.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex items-start gap-3"
+              >
+                <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-olive/15 text-olive">
+                  <Icon name="whatsapp" class="size-4.5" />
+                </span>
+                <span>
+                  <span class="block text-xs text-muted">{copy.common.whatsapp}</span>
+                  <span class="block text-sm font-medium text-forest-deep group-hover:text-clay" dir="ltr">
+                    {copy.site.whatsappDisplay}
+                  </span>
+                </span>
+              </a>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-forest/8 text-forest">
+                <Icon name="pin" class="size-4.5" />
+              </span>
+              <span>
+                <span class="block text-xs text-muted">{copy.common.address}</span>
+                <span class="block text-sm leading-relaxed text-forest-deep">{copy.site.address}</span>
+              </span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-forest/8 text-forest">
+                <Icon name="clock" class="size-4.5" />
+              </span>
+              <span>
+                <span class="block text-xs text-muted">{copy.common.hours}</span>
+                <span class="block text-sm leading-relaxed text-forest-deep">{copy.site.hours}</span>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="overflow-hidden rounded-[1.5rem] border border-sand/80 bg-[#e9ead9]">
+          <svg viewBox="0 0 640 300" class="h-44 w-full" role="img" aria-label={lang === 'fa' ? 'نقشه نمادین محل دفتر زرسا' : 'Illustrated map of the Zarsa office area'}>
+            <rect width="640" height="300" fill="#E7E8D6"></rect>
+            <path d="M0 210 L180 160 L340 200 L520 130 L640 160" stroke="#C9CCB0" stroke-width="26" fill="none"></path>
+            <path d="M80 0 L130 120 L110 300" stroke="#D5D6C2" stroke-width="16" fill="none"></path>
+            <path d="M430 0 L470 130 L610 300" stroke="#D5D6C2" stroke-width="16" fill="none"></path>
+            <path d="M0 70 L240 60 L360 90 L640 60" stroke="#DADBC8" stroke-width="10" fill="none"></path>
+            <circle cx="330" cy="150" r="34" fill="#1E4B37" opacity="0.12"></circle>
+            <circle cx="330" cy="150" r="20" fill="#B96A45"></circle>
+            <circle cx="330" cy="150" r="7" fill="#F7F2E6"></circle>
+            <text x="365" y="146" font-family="Vazirmatn, Segoe UI, sans-serif" font-size="17" fill="#122F23" direction="rtl">زرسا</text>
+          </svg>
+          <div class="flex items-center justify-between gap-3 bg-[#fffdf7] px-5 py-4">
+            <p class="text-xs leading-relaxed text-muted">{copy.site.address}</p>
+            <a
+              href={copy.site.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-forest hover:text-clay"
+            >
+              {copy.common.mapCta}
+              <Icon name="arrow" class="icon-directional size-3.5" />
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-[1.5rem] bg-forest p-6 text-cream">
+          <h2 class="text-lg font-bold text-cream">{t.dealer.title}</h2>
+          <p class="mt-2 text-sm leading-relaxed text-cream/75">{t.dealer.body}</p>
+          <a
+            href="#form"
+            class="mt-5 inline-flex items-center gap-2 rounded-full bg-cream px-5 py-2.5 text-sm font-medium text-forest-deep transition-colors hover:bg-white"
+          >
+            {t.dealer.cta}
+            <Icon name="arrow" class="icon-directional size-4" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const form = document.querySelector('[data-contact-form]');
+    const status = document.getElementById('form-status');
+    if (!form || !status) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const isFa = document.documentElement.lang === 'fa';
+    const messages = {
+      sent: isFa ? 'پیام شما دریافت شد. به‌زودی با شما تماس می‌گیریم.' : 'Your message was received. We will contact you soon.',
+      error: isFa ? 'ارسال پیام انجام نشد. لطفاً دوباره تلاش کنید یا تلفنی تماس بگیرید.' : 'Your message could not be sent. Please try again or call us.',
+    };
+
+    const show = (kind) => {
+      status.textContent = messages[kind];
+      status.className =
+        'mt-5 rounded-xl border px-4 py-3 text-sm ' +
+        (kind === 'sent'
+          ? 'border-olive/40 bg-olive/10 text-forest'
+          : 'border-clay/40 bg-clay/10 text-clay');
+      status.classList.remove('hidden');
+      status.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    if (params.get('sent') === '1') show('sent');
+    if (params.get('error') === '1') show('error');
+
+    form.addEventListener('submit', () => {
+      const returnField = form.querySelector('input[name="return"]');
+      if (returnField) returnField.value = window.location.pathname;
+    });
+  })();
+</script>
