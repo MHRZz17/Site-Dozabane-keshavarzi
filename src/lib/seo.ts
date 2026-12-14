@@ -6,7 +6,9 @@ export interface Crumb {
   path: string;
 }
 
-const base = 'https://zarsa-agri.com';
+const origin = (import.meta.env.SITE_ORIGIN ?? 'https://zarsa-agri.com').replace(/\/+$/, '');
+const basePath = (import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '');
+const base = `${origin}${basePath}`;
 
 export function organizationSchema(lang: Lang) {
   const copy = ui[lang];
@@ -107,7 +109,7 @@ export function breadcrumbSchema(lang: Lang, crumbs: Crumb[]) {
       '@type': 'ListItem',
       position: index + 1,
       name: crumb.name,
-      item: `${base}${crumb.path}`,
+      item: `${origin}${crumb.path}`,
     })),
   };
 }
@@ -127,7 +129,7 @@ export function itemListSchema(
       '@type': 'ListItem',
       position: index + 1,
       name: item.name,
-      url: `${base}${item.url}`,
+      url: `${origin}${item.url}`,
       ...(item.description ? { description: item.description } : {}),
     })),
   };

@@ -1,7 +1,0 @@
-User-agent: *
-Allow: /
-
-# Never index the PHP form handler
-Disallow: /contact.php
-
-Sitemap: https://zarsa-agri.com/sitemap-index.xml

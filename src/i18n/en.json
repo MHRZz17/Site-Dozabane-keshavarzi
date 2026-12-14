@@ -61,8 +61,8 @@
       "description": "The Zarsa story, from a small Tehran workshop in 2009 to 480 dealers across Iran. Read our mission, values and the standards behind every Zarsa tool."
     },
     "products": {
-      "title": "Zarsa Product Gallery | Farming Tools by Category",
-      "description": "Explore every Zarsa agricultural tool in six categories: soil preparation, pruning and cutting, irrigation and spraying, harvesting, transport, safety and workshop."
+      "title": "Zarsa Product Gallery | Professional Farming Tool Categories",
+      "description": "Explore all Zarsa farming tools in six categories: soil preparation, pruning and cutting, irrigation and spraying, harvesting, transport, safety and workshop."
     },
     "contact": {
       "title": "Contact Zarsa | Tool Advice, Price List and Dealerships",
@@ -85,10 +85,22 @@
       "imageAlt": "A Zarsa tractor ploughing a farm field in golden evening light",
       "imageCaption": "Carbon steel blades, hardened to 52 HRC",
       "stats": [
-        { "value": "15+", "label": "years of manufacturing" },
-        { "value": "120+", "label": "specialist tools" },
-        { "value": "480+", "label": "dealers in Iran" },
-        { "value": "31", "label": "provinces covered" }
+        {
+          "value": "15+",
+          "label": "years of manufacturing"
+        },
+        {
+          "value": "120+",
+          "label": "specialist tools"
+        },
+        {
+          "value": "480+",
+          "label": "dealers in Iran"
+        },
+        {
+          "value": "31",
+          "label": "provinces covered"
+        }
       ]
     },
     "trust": [
@@ -151,10 +163,26 @@
       "eyebrow": "Zarsa at a glance",
       "title": "Numbers backed by real work",
       "items": [
-        { "value": "15", "suffix": "years", "label": "making tools" },
-        { "value": "120", "suffix": "models", "label": "across six families" },
-        { "value": "480", "suffix": "dealers", "label": "across Iran" },
-        { "value": "98", "suffix": "%", "label": "customer satisfaction" }
+        {
+          "value": "15",
+          "suffix": "years",
+          "label": "making tools"
+        },
+        {
+          "value": "120",
+          "suffix": "models",
+          "label": "across six families"
+        },
+        {
+          "value": "480",
+          "suffix": "dealers",
+          "label": "across Iran"
+        },
+        {
+          "value": "98",
+          "suffix": "%",
+          "label": "customer satisfaction"
+        }
       ]
     },
     "quote": {
@@ -224,10 +252,26 @@
     "timeline": {
       "title": "The Zarsa journey",
       "items": [
-        { "year": "2009", "title": "A small workshop", "body": "The first reinforced spades, made for orchard keepers around Tehran." },
-        { "year": "2015", "title": "The factory opens", "body": "We move to Golkon Industrial Estate and start hardening and assembly lines." },
-        { "year": "2020", "title": "Dealers nationwide", "body": "Coverage reaches all 31 provinces, with specialist agricultural tool retailers." },
-        { "year": "2024", "title": "Ergonomic redesign", "body": "Handles and fittings redesigned with more than 200 farmers across four climates." }
+        {
+          "year": "2009",
+          "title": "A small workshop",
+          "body": "The first reinforced spades, made for orchard keepers around Tehran."
+        },
+        {
+          "year": "2015",
+          "title": "The factory opens",
+          "body": "We move to Golkon Industrial Estate and start hardening and assembly lines."
+        },
+        {
+          "year": "2020",
+          "title": "Dealers nationwide",
+          "body": "Coverage reaches all 31 provinces, with specialist agricultural tool retailers."
+        },
+        {
+          "year": "2024",
+          "title": "Ergonomic redesign",
+          "body": "Handles and fittings redesigned with more than 200 farmers across four climates."
+        }
       ]
     },
     "standards": {

@@ -6,6 +6,7 @@
   --color-forest-deep: #122f23;
   --color-forest-soft: #2c6349;
   --color-olive: #7c8c4e;
+  --color-olive-ink: #5a6737;
   --color-olive-soft: #a9b77e;
   --color-cream: #f7f2e6;
   --color-cream-dark: #efe7d5;
@@ -95,7 +96,7 @@ html[lang='en'] h4 {
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-olive);
+  color: var(--color-olive-ink);
 }
 
 html[lang='fa'] .eyebrow {

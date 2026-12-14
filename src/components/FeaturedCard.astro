@@ -3,6 +3,7 @@ import Picture from './Picture.astro';
 import Icon from './Icon.astro';
 import type { Category } from '../data/products';
 import type { Lang } from '../i18n/ui';
+import { route } from '../i18n/ui';
 
 interface Props {
   category: Category;
@@ -12,7 +13,7 @@ interface Props {
 
 const { category, itemIndex, lang } = Astro.props;
 const item = category.items[itemIndex];
-const href = `/${lang}/products/${category.slug}/`;
+const href = route(lang, `products/${category.slug}`);
 ---
 <a
   href={href}

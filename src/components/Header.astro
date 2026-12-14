@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { ui, otherLang, switchLangPath, route } from '../i18n/ui';
+import { ui, otherLang, switchLangPath, stripBase, route } from '../i18n/ui';
 import type { Lang } from '../i18n/ui';
 
 interface Props {
@@ -22,7 +22,7 @@ const links = [
 ] as const;
 
 const isActive = (match: string) => {
-  const path = pathname.replace(/\/$/, '');
+  const path = stripBase(pathname).replace(/\/$/, '');
   const base = `/${lang}`;
   if (match === 'home') return path === base;
   return path.startsWith(`${base}/${match}`);
@@ -60,7 +60,7 @@ const isActive = (match: string) => {
         hreflang={target}
         lang={target}
         class="inline-flex items-center gap-1.5 rounded-full border border-forest/20 px-3 py-2 text-sm font-medium text-forest-deep transition-colors hover:border-forest/40 hover:bg-cream-dark/50"
-        aria-label={copy.common.langAria}
+        aria-label={`${copy.common.langAria}: ${copy.common.langShort}`}
       >
         <Icon name="globe" class="size-4" />
         <span>{copy.common.langShort}</span>

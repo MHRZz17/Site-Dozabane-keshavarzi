@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { absoluteUrl, otherLang, switchLangPath, ui } from '../i18n/ui';
+import { absoluteUrl, switchLangPath, stripBase, ui, withBase } from '../i18n/ui';
 import type { Lang } from '../i18n/ui';
 import { organizationSchema, websiteSchema } from '../lib/seo';
 
@@ -29,15 +29,13 @@ const {
 } = Astro.props;
 
 const copy = ui[lang];
-const target = otherLang(lang);
 const site = (Astro.site ?? new URL('https://zarsa-agri.com')).toString();
 
-const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
-const canonical = absoluteUrl(pathname, site);
+const pathname = stripBase(Astro.url.pathname);
+const canonical = absoluteUrl(withBase(pathname.endsWith('/') ? pathname : `${pathname}/`), site);
 const faUrl = absoluteUrl(switchLangPath(pathname, 'fa'), site);
 const enUrl = absoluteUrl(switchLangPath(pathname, 'en'), site);
-const targetHref = switchLangPath(pathname, target);
-const ogImage = absoluteUrl(image, site);
+const ogImage = absoluteUrl(withBase(image), site);
 const dir = lang === 'fa' ? 'rtl' : 'ltr';
 const locale = lang === 'fa' ? 'fa_IR' : 'en_US';
 const ogLocaleAlt = lang === 'fa' ? 'en_US' : 'fa_IR';
@@ -45,8 +43,11 @@ const ogAlt = imageAlt ?? title;
 
 const schemas = [organizationSchema(lang), websiteSchema(lang), ...jsonLd];
 
-const fontPreload =
-  lang === 'fa' ? '/fonts/vazirmatn-arabic-400-normal.woff2' : '/fonts/inter-latin-400-normal.woff2';
+const fontPreload = withBase(
+  lang === 'fa'
+    ? '/fonts/vazirmatn-arabic-400-normal.woff2'
+    : '/fonts/inter-latin-400-normal.woff2',
+);
 ---
 <!doctype html>
 <html lang={lang} dir={dir} class="scroll-pt-24">
@@ -80,15 +81,21 @@ const fontPreload =
     <meta name="twitter:image:alt" content={ogAlt} />
 
     <meta name="theme-color" content="#1E4B37" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="any" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={withBase('/favicon-32.png')} type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} sizes="180x180" />
+    <link rel="manifest" href={withBase('/manifest.webmanifest')} />
 
     <link rel="preload" href={fontPreload} as="font" type="font/woff2" crossorigin />
     {lang === 'fa' && (
-      <link rel="preload" href="/fonts/vazirmatn-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+      <link
+        rel="preload"
+        href={withBase('/fonts/vazirmatn-latin-400-normal.woff2')}
+        as="font"
+        type="font/woff2"
+        crossorigin
+      />
     )}
 
     <meta name="generator" content={Astro.generator} />

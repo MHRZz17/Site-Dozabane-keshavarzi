@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import { ui, route } from '../../i18n/ui';
+import { ui, route, withBase } from '../../i18n/ui';
 import type { Lang } from '../../i18n/ui';
 import { breadcrumbSchema, localBusinessSchema } from '../../lib/seo';
 
@@ -58,12 +58,12 @@ const crumbs = [
 
         <form
           class="mt-7 grid gap-5 sm:grid-cols-2"
-          action="/contact.php"
+          action={withBase('/contact.php')}
           method="post"
           data-contact-form
         >
           <input type="hidden" name="lang" value={lang} />
-          <input type="hidden" name="return" value={`/${lang}/contact/`} />
+          <input type="hidden" name="return" value={route(lang, 'contact')} />
           <div class="absolute -start-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
             <label for="website-field">{t.form.honeypot}</label>
             <input id="website-field" type="text" name="website" tabindex="-1" autocomplete="off" />

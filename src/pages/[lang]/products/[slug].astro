@@ -8,7 +8,8 @@ import SectionHeading from '../../../components/SectionHeading.astro';
 import ContactCta from '../../../components/ContactCta.astro';
 import { ui, route } from '../../../i18n/ui';
 import type { Lang } from '../../../i18n/ui';
-import { categories, categoryMeta, getCategory, relatedCategories } from '../../../data/products';
+import { categories, getCategory, relatedCategories } from '../../../data/products';
+import { categoryMeta } from '../../../data/category-seo';
 import { breadcrumbSchema, itemListSchema } from '../../../lib/seo';
 
 export function getStaticPaths() {
@@ -169,7 +170,7 @@ const itemSchema = itemListSchema(
         </div>
 
         <div class="rounded-[1.5rem] bg-forest p-6 text-cream">
-          <p class="text-xs uppercase tracking-[0.18em] text-cream/50">
+          <p class="text-xs uppercase tracking-[0.18em] text-cream/70">
             {lang === 'fa' ? 'مشاوره تلفنی' : 'Phone advice'}
           </p>
           <a href={`tel:${copy.site.phoneHref}`} class="mt-2 block text-xl font-bold text-cream" dir="ltr">

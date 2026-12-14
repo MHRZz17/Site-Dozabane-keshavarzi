@@ -1,4 +1,6 @@
 ---
 // The site root always sends visitors to the default language.
-return Astro.redirect('/fa/', 301);
+import { withBase } from '../i18n/ui';
+
+return Astro.redirect(withBase('/fa/'), 301);
 ---

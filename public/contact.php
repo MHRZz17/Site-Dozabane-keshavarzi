@@ -13,6 +13,8 @@ $config = [
     'to' => 'info@zarsa-agri.com',
     'subject_prefix' => 'Zarsa website | ',
     'min_seconds_between_submissions' => 45,
+    // Deployment sub-path, e.g. '/Site-Dozabane-keshavarzi' on GitHub Pages.
+    'base' => rtrim((string) getenv('ZARSA_BASE'), '/'),
 ];
 
 function zarsa_clean(string $value, int $max): string
@@ -37,8 +39,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 $lang = (($_POST['lang'] ?? 'fa') === 'en') ? 'en' : 'fa';
 
 $return = is_string($_POST['return'] ?? null) ? $_POST['return'] : '';
-if (!preg_match('#^/(fa|en)/contact/?$#', $return)) {
-    $return = '/' . $lang . '/contact/';
+if (!preg_match('#^' . preg_quote($config['base'], '#') . '/(fa|en)/contact/?$#', $return)) {
+    $return = $config['base'] . '/' . $lang . '/contact/';
 }
 $return = rtrim($return, '/') . '/';
 $okUrl = $return . '?sent=1#form';

@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../i18n/ui';
+
 interface Props {
   base: string;
   widths: number[];
@@ -26,10 +28,12 @@ const {
 } = Astro.props;
 
 const largest = widths[widths.length - 1];
-const srcset = widths.map((w) => `${base}-${w}.webp ${w}w`).join(', ');
+const srcset = widths
+  .map((w) => `${withBase(`${base}-${w}.webp`)} ${w}w`)
+  .join(', ');
 ---
 <img
-  src={`${base}-${largest}.webp`}
+  src={withBase(`${base}-${largest}.webp`)}
   srcset={srcset}
   sizes={sizes}
   width={width}

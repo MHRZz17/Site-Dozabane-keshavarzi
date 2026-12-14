@@ -16,8 +16,29 @@ export function isLang(value: string | undefined): value is Lang {
   return value === 'fa' || value === 'en';
 }
 
+/**
+ * Deployment sub-path, e.g. `/Site-Dozabane-keshavarzi` on GitHub Pages.
+ * Empty string when the site is served from the domain root.
+ */
+export const basePath = (import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '');
+
+/** Prefix an absolute site path with the deployment sub-path. */
+export function withBase(path: string): string {
+  if (!path.startsWith('/')) return path;
+  return `${basePath}${path}`;
+}
+
+/** Remove the deployment sub-path from a pathname. */
+export function stripBase(pathname: string): string {
+  if (basePath && pathname.startsWith(basePath)) {
+    const rest = pathname.slice(basePath.length);
+    return rest.startsWith('/') ? rest : `/${rest}`;
+  }
+  return pathname;
+}
+
 export function getLangFromUrl(url: URL): Lang {
-  const [, maybeLang] = url.pathname.split('/');
+  const [, maybeLang] = stripBase(url.pathname).split('/');
   if (isLang(maybeLang)) return maybeLang;
   return defaultLang;
 }
@@ -26,10 +47,10 @@ export function otherLang(lang: Lang): Lang {
   return lang === 'fa' ? 'en' : 'fa';
 }
 
-/** `${lang}/path/` without a leading slash, trailing slash enforced. */
+/** `${lang}/path/` including the deployment sub-path, trailing slash enforced. */
 export function route(lang: Lang, path = ''): string {
   const clean = path.replace(/^\/+|\/+$/g, '');
-  return clean ? `/${lang}/${clean}/` : `/${lang}/`;
+  return withBase(clean ? `/${lang}/${clean}/` : `/${lang}/`);
 }
 
 export function absoluteUrl(path: string, site: string): string {
@@ -38,14 +59,16 @@ export function absoluteUrl(path: string, site: string): string {
 
 /** Swap the language segment of a pathname while keeping the same page. */
 export function switchLangPath(pathname: string, target: Lang): string {
-  const parts = pathname.split('/').filter(Boolean);
+  const parts = stripBase(pathname)
+    .split('/')
+    .filter(Boolean);
   if (isLang(parts[0])) {
     parts[0] = target;
   } else {
     parts.unshift(target);
   }
   const joined = `/${parts.join('/')}`;
-  return joined.endsWith('/') ? joined : `${joined}/`;
+  return withBase(joined.endsWith('/') ? joined : `${joined}/`);
 }
 
 /** Resolve a dotted key like "home.hero.titleTop" from the dictionaries. */

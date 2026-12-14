@@ -3,7 +3,7 @@ import Picture from './Picture.astro';
 import Icon from './Icon.astro';
 import type { Category } from '../data/products';
 import type { Lang } from '../i18n/ui';
-import { ui } from '../i18n/ui';
+import { route, ui } from '../i18n/ui';
 
 interface Props {
   category: Category;
@@ -13,7 +13,7 @@ interface Props {
 
 const { category, lang, index } = Astro.props;
 const copy = ui[lang];
-const href = `/${lang}/products/${category.slug}/`;
+const href = route(lang, `products/${category.slug}`);
 const accentMap = {
   forest: 'bg-forest/10 text-forest',
   olive: 'bg-olive/15 text-olive',

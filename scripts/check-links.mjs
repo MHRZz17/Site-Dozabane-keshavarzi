@@ -1,4 +1,4 @@
-// QA audit: SEO basics, images, internal links.
+// QA audit for the built site: SEO basics, image attributes and internal links.
 import { readdir, readFile, access } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -31,11 +31,13 @@ const decode = (s) =>
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'");
 
-const files = await walk(dist);
+const files = (await walk(dist)).filter((file) => {
+  // Skip the root meta-refresh redirect; it is not a content page.
+  return path.relative(dist, file) !== 'index.html';
+});
 const problems = [];
 const titleLengths = [];
 const descLengths = [];
-const linkTargets = new Set();
 
 for (const file of files) {
   const rel = path.relative(dist, file).replaceAll('\\', '/');
@@ -58,13 +60,12 @@ for (const file of files) {
   if (!canonical) problems.push(`${rel}: canonical missing`);
   if (hreflang.length < 3) problems.push(`${rel}: only ${hreflang.length} hreflang links`);
 
-  // images
   for (const match of html.matchAll(/<img\b[^>]*>/g)) {
     const tag = match[0];
     if (!/\salt="/.test(tag)) problems.push(`${rel}: img without alt -> ${tag.slice(0, 90)}`);
     const src = tag.match(/\ssrc="([^"]+)"/)?.[1];
-    if (src?.startsWith('/')) {
-      if (!(await exists(path.join(dist, src)))) problems.push(`${rel}: missing img ${src}`);
+    if (src?.startsWith('/') && !(await exists(path.join(dist, src)))) {
+      problems.push(`${rel}: missing img ${src}`);
     }
     const srcset = tag.match(/\ssrcset="([^"]+)"/)?.[1];
     if (srcset) {
@@ -77,28 +78,25 @@ for (const file of files) {
     }
   }
 
-  // internal links
   for (const match of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
     const href = match[1];
     if (!href.startsWith('/') || href.startsWith('//')) continue;
     if (href.startsWith('/contact.php')) continue;
     const clean = href.split(/[?#]/)[0];
     const target = clean.endsWith('/') ? `${clean}index.html` : clean;
-    linkTargets.add(target);
-    if (clean === '/' ) {
+    if (clean === '/') {
       if (!(await exists(path.join(dist, 'index.html')))) problems.push(`${rel}: broken link ${href}`);
       continue;
     }
-    if (!(await exists(path.join(dist, target)))) {
-      // maybe a static file
-      if (!(await exists(path.join(dist, clean)))) problems.push(`${rel}: broken link ${href}`);
+    if (!(await exists(path.join(dist, target))) && !(await exists(path.join(dist, clean)))) {
+      problems.push(`${rel}: broken link ${href}`);
     }
   }
 }
 
 console.log(`pages: ${files.length}`);
 const badTitles = titleLengths.filter(([, n]) => n < 50 || n > 60);
-const badDesc = descLengths.filter(([, n]) => n < 120 || n > 165);
+const badDesc = descLengths.filter(([, n]) => n < 140 || n > 160);
 console.log('titles outside 50-60:', badTitles.length);
 for (const [rel, n] of badTitles) console.log(`  ${n}  ${rel}`);
 console.log('descriptions outside 120-165:', badDesc.length);
