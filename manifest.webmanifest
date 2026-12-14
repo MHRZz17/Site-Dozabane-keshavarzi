@@ -1,0 +1,32 @@
+{
+  "name": "زرسا | ابزار کشاورزی",
+  "short_name": "زرسا",
+  "description": "ابزار حرفه‌ای کشاورزی و باغبانی زرسا",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/Site-Dozabane-keshavarzi/fa/",
+  "scope": "/Site-Dozabane-keshavarzi/",
+  "display": "standalone",
+  "background_color": "#F7F2E6",
+  "theme_color": "#1E4B37",
+  "icons": [
+    {
+      "src": "/Site-Dozabane-keshavarzi/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Site-Dozabane-keshavarzi/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Site-Dozabane-keshavarzi/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

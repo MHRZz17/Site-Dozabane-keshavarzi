@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Never index the PHP form handler
+Disallow: /Site-Dozabane-keshavarzi/contact.php
+
+Sitemap: https://mhrzz17.github.io/Site-Dozabane-keshavarzi/sitemap-index.xml
