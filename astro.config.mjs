@@ -27,7 +27,7 @@ export default defineConfig({
           en: 'en-US',
         },
       },
-      filter: (page) => !page.includes('/404'),
+      filter: (page) => !page.includes('/404') && page !== `${origin}${base}/`,
     }),
   ],
   vite: {
