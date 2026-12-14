@@ -1,0 +1,325 @@
+{
+  "site": {
+    "brand": "Zarsa",
+    "brandFull": "Zarsa Agri Tools",
+    "brandLatin": "ZARSA",
+    "tagline": "Tools the land trusts",
+    "phoneDisplay": "+98 21 9100 4800",
+    "phoneHref": "+982191004800",
+    "whatsapp": "https://wa.me/989121234567",
+    "whatsappDisplay": "+98 912 123 4567",
+    "email": "info@zarsa-agri.com",
+    "address": "No. 4, Sanat 12 St., Golkon Industrial Estate, Old Karaj Road, Tehran, Iran",
+    "hours": "Sat–Wed 9:00–17:00 · Thu 9:00–13:00",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Tehran+industrial+estate",
+    "founded": "2009",
+    "copyright": "© 2026 Zarsa. All rights reserved."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About Zarsa",
+    "products": "Products",
+    "contact": "Contact",
+    "cta": "Browse products",
+    "menu": "Main menu"
+  },
+  "common": {
+    "skip": "Skip to main content",
+    "menu": "Open menu",
+    "close": "Close menu",
+    "langName": "فارسی",
+    "langShort": "FA",
+    "langAria": "Switch language to Persian",
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "products": "Products",
+    "backToProducts": "Back to all products",
+    "viewCategory": "View category",
+    "learnMore": "Learn more",
+    "allCategories": "All categories",
+    "callUs": "Call us",
+    "writeUs": "Send an email",
+    "whatsapp": "WhatsApp",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "hours": "Opening hours",
+    "mapCta": "Open in maps",
+    "related": "Related categories",
+    "specs": "Specifications",
+    "uses": "Best for",
+    "inCategory": "In this category",
+    "externalNote": "This link opens in a new window."
+  },
+  "seo": {
+    "home": {
+      "title": "Zarsa Agri Tools | Professional Farming Tools, Built to Last",
+      "description": "Zarsa builds professional agricultural and gardening tools: spades, hoes, pruning shears, sprayers and wheelbarrows in certified steel, with a real warranty."
+    },
+    "about": {
+      "title": "About Zarsa | From a Small Workshop to Farmers' Partner",
+      "description": "The Zarsa story, from a small Tehran workshop in 2009 to 480 dealers across Iran. Read our mission, values and the standards behind every Zarsa tool."
+    },
+    "products": {
+      "title": "Zarsa Product Gallery | Farming Tools by Category",
+      "description": "Explore every Zarsa agricultural tool in six categories: soil preparation, pruning and cutting, irrigation and spraying, harvesting, transport, safety and workshop."
+    },
+    "contact": {
+      "title": "Contact Zarsa | Tool Advice, Price List and Dealerships",
+      "description": "Talk to Zarsa for tool advice, a price list or a dealership in your city. Phone, email, WhatsApp and the address of our Tehran office and factory."
+    },
+    "notFound": {
+      "title": "Page not found | Zarsa",
+      "description": "The page you were looking for could not be found. Return to the Zarsa home page or browse our product gallery."
+    }
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Alongside Iranian farmers since 2009",
+      "titleTop": "Professional farming tools,",
+      "titleAccent": "built for your land",
+      "lead": "Zarsa makes hand and machine tools with certified steel, ergonomic design and real after-sales service — from spades and hoes to backpack sprayers and tillers, for every field and orchard.",
+      "primary": "Browse products",
+      "secondary": "Our story",
+      "badge": "Made in Iran · Global standards",
+      "imageAlt": "A Zarsa tractor ploughing a farm field in golden evening light",
+      "imageCaption": "Carbon steel blades, hardened to 52 HRC",
+      "stats": [
+        { "value": "15+", "label": "years of manufacturing" },
+        { "value": "120+", "label": "specialist tools" },
+        { "value": "480+", "label": "dealers in Iran" },
+        { "value": "31", "label": "provinces covered" }
+      ]
+    },
+    "trust": [
+      "Nationwide delivery in Iran",
+      "7-year blade warranty",
+      "Expert farming advice",
+      "14-day returns"
+    ],
+    "intro": {
+      "eyebrow": "Why Zarsa",
+      "title": "Tools that stay with you for years",
+      "body": "Every Zarsa tool is tested in our workshop, from steel selection to final assembly. Instead of a one-off sale, we build tools that are still dependable after several hard seasons.",
+      "points": [
+        {
+          "title": "Certified steel, batch by batch",
+          "body": "1065 carbon steel and alloy steel for blades; every batch is hardness-tested before assembly."
+        },
+        {
+          "title": "Handles that spare your hands",
+          "body": "Walnut and fibreglass handles with an ergonomic angle and water-resistant finish, balanced in the hand after hours of work."
+        },
+        {
+          "title": "Spare parts, always available",
+          "body": "Blades, rivets, handles and fittings remain available for years after a model ships. Your tool is not disposable."
+        }
+      ]
+    },
+    "categories": {
+      "eyebrow": "Product gallery",
+      "title": "Every job has its own tool",
+      "lead": "Six tool families for six stages of farm work. Pick a category to see the models, specifications and typical uses.",
+      "all": "All categories"
+    },
+    "why": {
+      "eyebrow": "The Zarsa difference",
+      "title": "What sets our tools apart",
+      "lead": "A good tool is not made of good steel alone. It comes from knowing the land, the hand and the working day of a farmer.",
+      "items": [
+        {
+          "title": "Quality control at every step",
+          "body": "From steel analysis to handle bend tests, each stage has a quality sheet, and every tool is logged by serial number."
+        },
+        {
+          "title": "Designed for real hands",
+          "body": "Handle length, blade angle and tool weight are tuned with farmers from different regions of Iran."
+        },
+        {
+          "title": "Technical support, not just sales",
+          "body": "Our agronomy team recommends the right tool for your soil and crop before you buy."
+        }
+      ]
+    },
+    "featured": {
+      "eyebrow": "Zarsa picks",
+      "title": "This season's most-used tools",
+      "lead": "The three tools farmers and orchard keepers order most often.",
+      "link": "See all products"
+    },
+    "stats": {
+      "eyebrow": "Zarsa at a glance",
+      "title": "Numbers backed by real work",
+      "items": [
+        { "value": "15", "suffix": "years", "label": "making tools" },
+        { "value": "120", "suffix": "models", "label": "across six families" },
+        { "value": "480", "suffix": "dealers", "label": "across Iran" },
+        { "value": "98", "suffix": "%", "label": "customer satisfaction" }
+      ]
+    },
+    "quote": {
+      "text": "After three pruning seasons in a pistachio orchard, the Zarsa blades still cut like day one. I don't want anything else from a tool.",
+      "name": "Reza Mousavi",
+      "role": "Pistachio grower, Rafsanjan"
+    },
+    "orchard": {
+      "eyebrow": "For every season",
+      "title": "For the orchard, the field, your land",
+      "body": "From the heaviest soil work to the most delicate winter pruning, Zarsa tools are made for real conditions. Blades stand up to sandy soil and dry stems; handles keep their shape in summer heat and winter cold.",
+      "bullets": [
+        "Stainless steel and anti-corrosion coating for constant contact with soil and water",
+        "Irrigation and sprayer fittings with replaceable washers",
+        "Balanced weight and a centre of mass close to the hand for long days"
+      ],
+      "cta": "Get tool advice",
+      "imageAlt": "Olive trees in late afternoon light, a symbol of Iranian orchards"
+    },
+    "cta": {
+      "title": "Shall we find the right tool for your land?",
+      "body": "Tell us your soil type, crop and plot size. A Zarsa specialist sends a shortlist of recommended tools within one working day.",
+      "primary": "Talk to a specialist",
+      "secondary": "Browse products"
+    }
+  },
+  "about": {
+    "hero": {
+      "eyebrow": "About Zarsa",
+      "title": "From a small workshop to a partner for farmers",
+      "lead": "Zarsa began in 2009 with a small workshop and a simple belief: Iranian farming tools can match the best in the world.",
+      "imageAlt": "A craftsman working in the Zarsa tool workshop"
+    },
+    "story": {
+      "title": "Our story",
+      "paragraphs": [
+        "In 2009, three people in a small workshop on the edge of Tehran started making spades and hoes that farmers could not find on the market. Growers whose tools broke mid-season came to us; instead of a temporary repair, we redesigned the tool from the blade up.",
+        "Today Zarsa makes six families of agricultural tools and works with dealers in all 31 provinces. Our workshop produces more than 90,000 tools a year, yet the main decisions still follow the first rule: will this tool survive a hard season?",
+        "We are not an online shop; we are a tool brand. Tools reach farmers through trusted dealers and regional representatives, so advice and after-sales service stay close to their land."
+      ]
+    },
+    "mission": {
+      "title": "Our mission",
+      "body": "To build tools that make farm work safer, faster and less costly — tools proven in real soil, with real hands."
+    },
+    "values": {
+      "title": "Our values",
+      "items": [
+        {
+          "title": "Durability before looks",
+          "body": "When we must choose between beauty and durability, durability always wins."
+        },
+        {
+          "title": "Honest specifications",
+          "body": "We state steel grade, weight and warranty precisely, and never print a number we cannot prove."
+        },
+        {
+          "title": "Close to the farmer",
+          "body": "Every year we spend weeks in customers' fields and orchards, hearing about the next tool from them."
+        },
+        {
+          "title": "Responsibility to the land",
+          "body": "Less packaging, replaceable parts and steel recycling are part of our everyday decisions."
+        }
+      ]
+    },
+    "timeline": {
+      "title": "The Zarsa journey",
+      "items": [
+        { "year": "2009", "title": "A small workshop", "body": "The first reinforced spades, made for orchard keepers around Tehran." },
+        { "year": "2015", "title": "The factory opens", "body": "We move to Golkon Industrial Estate and start hardening and assembly lines." },
+        { "year": "2020", "title": "Dealers nationwide", "body": "Coverage reaches all 31 provinces, with specialist agricultural tool retailers." },
+        { "year": "2024", "title": "Ergonomic redesign", "body": "Handles and fittings redesigned with more than 200 farmers across four climates." }
+      ]
+    },
+    "standards": {
+      "title": "Standards and commitments",
+      "items": [
+        "Steel analysis certificate for every production batch",
+        "Bend and impact tests on random samples",
+        "7-year blade warranty and 2-year fittings warranty",
+        "Spare parts for 10 years after a model is discontinued"
+      ]
+    }
+  },
+  "products": {
+    "hero": {
+      "eyebrow": "Product gallery",
+      "title": "Zarsa tools, category by category",
+      "lead": "This gallery introduces our products; prices and a shopping cart are not shown. For stock and a price list, contact your dealer or the Zarsa office.",
+      "imageAlt": "Cultivated crop rows in a field seen from above"
+    },
+    "note": {
+      "title": "This is a brand website",
+      "body": "For a price list, technical advice or your nearest dealer, contact us. Zarsa specialists answer during working hours."
+    },
+    "howTo": {
+      "title": "How to choose the right tool",
+      "items": [
+        "Know your soil type and plot size; a heavy tool is wasted on a small garden.",
+        "For pruning, consider branch diameter and tree age: bypass shears for green wood, anvil shears for dry wood.",
+        "For irrigation, water source flow and row spacing decide pipe and sprinkler size.",
+        "If you are torn between two models, call our team; advice is free."
+      ]
+    },
+    "detail": {
+      "introTitle": "About this category",
+      "itemsTitle": "Models in this category",
+      "usesTitle": "Best for",
+      "careTitle": "Care and warranty",
+      "care": "After each use, clean the blade and apply a thin oil film. Blades carry a 7-year warranty and fittings 2 years. Spare parts for every model are available from the Zarsa office.",
+      "cta": "Ask about this category"
+    }
+  },
+  "contact": {
+    "hero": {
+      "eyebrow": "Contact us",
+      "title": "Talk to Zarsa",
+      "lead": "For buying advice, a price list or a dealership in your city, reach us through any of the channels below."
+    },
+    "form": {
+      "title": "Contact form",
+      "lead": "Fill in the form and we will reply on the next working day.",
+      "name": "Full name",
+      "phone": "Phone number",
+      "email": "Email (optional)",
+      "subject": "Subject",
+      "message": "Your message",
+      "submit": "Send message",
+      "privacy": "Your details are used only to answer this message.",
+      "honeypot": "Leave this field empty",
+      "success": "Your message was received. We will contact you soon.",
+      "error": "Your message could not be sent. Please try again or call us.",
+      "required": "Please fill in the required fields.",
+      "subjects": [
+        "Buying advice",
+        "Price list request",
+        "Dealership request",
+        "After-sales service",
+        "Other"
+      ]
+    },
+    "channels": {
+      "title": "Contact details",
+      "lead": "During working hours, a phone call is the fastest way to reach us."
+    },
+    "dealer": {
+      "title": "Become a Zarsa dealer",
+      "body": "If you run an agricultural tool shop and want to represent Zarsa in your city, send the form with the subject \"Dealership request\" and we will share our partnership terms.",
+      "cta": "Request a dealership"
+    }
+  },
+  "notFound": {
+    "code": "404",
+    "title": "This page never grew",
+    "body": "The address you entered does not exist or has moved. Head back home or browse the product gallery.",
+    "home": "Back to home",
+    "products": "Browse products"
+  },
+  "footer": {
+    "about": "Since 2009, Zarsa has made professional agricultural and gardening tools with certified steel, ergonomic design and after-sales service across Iran.",
+    "linksTitle": "Quick links",
+    "contactTitle": "Contact Zarsa",
+    "productsTitle": "Tool categories",
+    "copyright": "© 2026 Zarsa. All rights reserved.",
+    "madeIn": "Made in Iran"
+  }
+}
