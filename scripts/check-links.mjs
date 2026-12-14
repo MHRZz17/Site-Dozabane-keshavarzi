@@ -4,6 +4,11 @@ import path from 'node:path';
 
 const dist = path.join(process.cwd(), 'dist');
 
+// The build may be produced for a sub-path (GitHub Pages). Strip the same
+// prefix the build used before mapping URLs back onto files in dist/.
+const base = (process.env.SITE_BASE ?? '').replace(/\/+$/, '');
+const localize = (url) => (base && (url === base || url.startsWith(`${base}/`)) ? url.slice(base.length) || '/' : url);
+
 async function walk(dir) {
   const out = [];
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -64,14 +69,14 @@ for (const file of files) {
     const tag = match[0];
     if (!/\salt="/.test(tag)) problems.push(`${rel}: img without alt -> ${tag.slice(0, 90)}`);
     const src = tag.match(/\ssrc="([^"]+)"/)?.[1];
-    if (src?.startsWith('/') && !(await exists(path.join(dist, src)))) {
+    if (src?.startsWith('/') && !(await exists(path.join(dist, localize(src))))) {
       problems.push(`${rel}: missing img ${src}`);
     }
     const srcset = tag.match(/\ssrcset="([^"]+)"/)?.[1];
     if (srcset) {
       for (const part of srcset.split(',')) {
         const url = part.trim().split(/\s+/)[0];
-        if (url.startsWith('/') && !(await exists(path.join(dist, url)))) {
+        if (url.startsWith('/') && !(await exists(path.join(dist, localize(url))))) {
           problems.push(`${rel}: missing srcset img ${url}`);
         }
       }
@@ -81,8 +86,8 @@ for (const file of files) {
   for (const match of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
     const href = match[1];
     if (!href.startsWith('/') || href.startsWith('//')) continue;
-    if (href.startsWith('/contact.php')) continue;
-    const clean = href.split(/[?#]/)[0];
+    if (localize(href).startsWith('/contact.php')) continue;
+    const clean = localize(href.split(/[?#]/)[0]);
     const target = clean.endsWith('/') ? `${clean}index.html` : clean;
     if (clean === '/') {
       if (!(await exists(path.join(dist, 'index.html')))) problems.push(`${rel}: broken link ${href}`);

@@ -35,6 +35,9 @@ npm run check:links # post-build audit: titles, descriptions, alts, internal lin
 npm run images     # regenerate public/images + icons from assets-src/
 ```
 
+`check:links` reads `SITE_BASE`, so pass the same value used for the build when
+auditing the GitHub Pages output.
+
 ## Project layout
 
 ```
