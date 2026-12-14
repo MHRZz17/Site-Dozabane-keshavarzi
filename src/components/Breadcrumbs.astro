@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+import { ui } from '../i18n/ui';
+import type { Lang } from '../i18n/ui';
+
+export interface CrumbItem {
+  name: string;
+  path: string;
+}
+
+interface Props {
+  lang: Lang;
+  items: CrumbItem[];
+}
+
+const { lang, items } = Astro.props;
+const copy = ui[lang];
+---
+<nav aria-label={copy.common.breadcrumb} class="text-sm">
+  <ol class="flex flex-wrap items-center gap-1.5 text-muted">
+    {
+      items.map((item, index) => {
+        const isLast = index === items.length - 1;
+        return (
+          <li class="flex items-center gap-1.5">
+            {index > 0 && (
+              <Icon name="chevron" class="icon-directional size-3.5 text-muted/50" />
+            )}
+            {isLast ? (
+              <span aria-current="page" class="font-medium text-forest-deep">
+                {item.name}
+              </span>
+            ) : (
+              <a href={item.path} class="transition-colors hover:text-forest-deep">
+                {item.name}
+              </a>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>
