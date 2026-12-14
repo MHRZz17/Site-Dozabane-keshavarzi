@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { ui, route } from '../../i18n/ui';
+import type { Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'fa' } }, { params: { lang: 'en' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const copy = ui[lang];
+const t = copy.notFound;
+---
+<BaseLayout lang={lang} title={copy.seo.notFound.title} description={copy.seo.notFound.description} noindex>
+  <section class="container-page flex min-h-[70vh] items-center py-16 sm:py-24">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-7xl font-bold tracking-tight text-olive/40 sm:text-8xl">{t.code}</p>
+      <h1 class="mt-4 text-3xl font-bold text-forest-deep sm:text-4xl">{t.title}</h1>
+      <p class="mt-4 text-base leading-relaxed text-muted">{t.body}</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a
+          href={route(lang)}
+          class="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3.5 text-sm font-medium text-cream transition-colors hover:bg-forest-deep"
+        >
+          <Icon name="arrow" class="icon-directional size-4 rotate-180" />
+          {t.home}
+        </a>
+        <a
+          href={route(lang, 'products')}
+          class="inline-flex items-center gap-2 rounded-full border border-forest/20 px-6 py-3.5 text-sm font-medium text-forest-deep transition-colors hover:border-forest/40 hover:bg-white/70"
+        >
+          {t.products}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
