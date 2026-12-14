@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Picture from '../../../components/Picture.astro';
+import Icon from '../../../components/Icon.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import CategoryCard from '../../../components/CategoryCard.astro';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import ContactCta from '../../../components/ContactCta.astro';
+import { ui, route } from '../../../i18n/ui';
+import type { Lang } from '../../../i18n/ui';
+import { categories, categoryMeta, getCategory, relatedCategories } from '../../../data/products';
+import { breadcrumbSchema, itemListSchema } from '../../../lib/seo';
+
+export function getStaticPaths() {
+  return ['fa', 'en'].flatMap((lang) =>
+    categories.map((category) => ({
+      params: { lang, slug: category.slug },
+    })),
+  );
+}
+
+const { lang, slug } = Astro.params as { lang: Lang; slug: string };
+const category = getCategory(slug);
+
+if (!category) {
+  return Astro.redirect(`/${lang}/404/`);
+}
+
+const copy = ui[lang];
+const t = copy.products.detail;
+const meta = categoryMeta[category.slug];
+const related = relatedCategories(category.slug, 3);
+
+const crumbs = [
+  { name: copy.common.home, path: route(lang) },
+  { name: copy.nav.products, path: route(lang, 'products') },
+  { name: category.name[lang], path: route(lang, `products/${category.slug}`) },
+];
+
+const itemSchema = itemListSchema(
+  lang,
+  category.name[lang],
+  category.items.map((item) => ({
+    name: item.name[lang],
+    url: `${route(lang, `products/${category.slug}`)}#${item.name.en.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+    description: item.spec[lang],
+  })),
+);
+---
+<BaseLayout
+  lang={lang}
+  title={meta.title[lang]}
+  description={meta.description[lang]}
+  jsonLd={[breadcrumbSchema(lang, crumbs), itemSchema]}
+>
+  <section class="border-b border-sand/60 bg-cream-dark/30">
+    <div class="container-page pt-8">
+      <Breadcrumbs lang={lang} items={crumbs} />
+    </div>
+
+    <div class="container-page grid items-center gap-10 pb-12 pt-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pb-16">
+      <div>
+        <p class="eyebrow">
+          <span class="inline-block h-px w-6 bg-clay" aria-hidden="true"></span>
+          {copy.nav.products}
+        </p>
+        <h1 class="mt-4 text-[2.2rem] font-bold leading-[1.35] text-forest-deep sm:text-[3rem] sm:leading-[1.2]">
+          {category.name[lang]}
+        </h1>
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">{category.short[lang]}</p>
+
+        <div class="mt-7 flex flex-wrap gap-2.5">
+          <span class="inline-flex items-center gap-2 rounded-full bg-forest/8 px-3.5 py-1.5 text-xs font-medium text-forest">
+            <Icon name="wrench" class="size-3.5" />
+            {category.items.length} {lang === 'fa' ? 'مدل' : 'models'}
+          </span>
+          <span class="inline-flex items-center gap-2 rounded-full bg-forest/8 px-3.5 py-1.5 text-xs font-medium text-forest">
+            <Icon name="shield" class="size-3.5" />
+            {lang === 'fa' ? 'گارانتی ۷ ساله تیغه' : '7-year blade warranty'}
+          </span>
+          <span class="inline-flex items-center gap-2 rounded-full bg-forest/8 px-3.5 py-1.5 text-xs font-medium text-forest">
+            <Icon name="leaf" class="size-3.5" />
+            {lang === 'fa' ? 'قطعات یدکی موجود' : 'Spare parts available'}
+          </span>
+        </div>
+      </div>
+
+      <div class="overflow-hidden rounded-[2rem] border border-sand/80 shadow-[0_30px_60px_-40px_rgba(18,47,35,0.45)]">
+        <Picture
+          base={`/images/${category.image}`}
+          widths={[480, 800, 1200]}
+          width={1200}
+          height={900}
+          alt={category.imageAlt[lang]}
+          sizes="(min-width: 1024px) 44vw, 92vw"
+          loading="eager"
+          fetchpriority="high"
+          class="aspect-[4/3] w-full object-cover"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="container-page py-14 sm:py-20">
+    <div class="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+      <div>
+        <h2 class="text-2xl font-bold text-forest-deep sm:text-3xl">{t.introTitle}</h2>
+        <div class="mt-5 space-y-4 text-base leading-relaxed text-muted">
+          {category.intro[lang].map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+
+        <div class="mt-10">
+          <h2 class="text-2xl font-bold text-forest-deep sm:text-3xl">{t.itemsTitle}</h2>
+          <div class="mt-6 space-y-3">
+            {
+              category.items.map((item, index) => {
+                const id = item.name.en.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+                return (
+                  <div id={id} class="group flex flex-col gap-3 rounded-2xl border border-sand/80 bg-[#fffdf7] p-5 sm:flex-row sm:items-center sm:gap-5">
+                    <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-olive/12 text-sm font-bold text-forest">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <div class="flex-1">
+                      <h3 class="text-base font-bold text-forest-deep">{item.name[lang]}</h3>
+                      <p class="mt-1 text-sm leading-relaxed text-muted">{item.spec[lang]}</p>
+                    </div>
+                    <a
+                      href={route(lang, 'contact')}
+                      class="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-forest transition-colors hover:text-clay"
+                    >
+                      {lang === 'fa' ? 'استعلام' : 'Ask'}
+                      <Icon name="arrow" class="icon-directional size-4" />
+                    </a>
+                  </div>
+                );
+              })
+            }
+          </div>
+        </div>
+      </div>
+
+      <aside class="space-y-6">
+        <div class="rounded-[1.5rem] border border-sand/80 bg-[#fffdf7] p-6">
+          <h2 class="text-base font-bold text-forest-deep">{t.usesTitle}</h2>
+          <ul class="mt-4 space-y-2.5">
+            {
+              category.uses[lang].map((use) => (
+                <li class="flex items-center gap-2.5 text-sm text-forest-deep/85">
+                  <Icon name="check" class="size-4 text-olive" />
+                  {use}
+                </li>
+              ))
+            }
+          </ul>
+          <div class="mt-6 border-t border-sand/80 pt-5">
+            <h3 class="flex items-center gap-2 text-sm font-bold text-forest-deep">
+              <Icon name="shield" class="size-4 text-olive" />
+              {t.careTitle}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{t.care}</p>
+          </div>
+          <a
+            href={route(lang, 'contact')}
+            class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-medium text-cream transition-colors hover:bg-forest-deep"
+          >
+            {t.cta}
+            <Icon name="arrow" class="icon-directional size-4" />
+          </a>
+        </div>
+
+        <div class="rounded-[1.5rem] bg-forest p-6 text-cream">
+          <p class="text-xs uppercase tracking-[0.18em] text-cream/50">
+            {lang === 'fa' ? 'مشاوره تلفنی' : 'Phone advice'}
+          </p>
+          <a href={`tel:${copy.site.phoneHref}`} class="mt-2 block text-xl font-bold text-cream" dir="ltr">
+            {copy.site.phoneDisplay}
+          </a>
+          <p class="mt-2 text-xs leading-relaxed text-cream/60">{copy.site.hours}</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="border-t border-sand/70 bg-cream-dark/40 py-14 sm:py-16">
+    <div class="container-page">
+      <SectionHeading eyebrow={lang === 'fa' ? 'ادامه گالری' : 'Keep exploring'} title={copy.common.related} />
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          related.map((item) => (
+            <CategoryCard
+              category={item}
+              lang={lang}
+              index={categories.findIndex((category) => category.slug === item.slug)}
+            />
+          ))
+        }
+      </div>
+      <div class="mt-8">
+        <a href={route(lang, 'products')} class="link-underline inline-flex items-center gap-2 text-sm font-medium text-forest">
+          <Icon name="chevron" class="icon-directional size-4 rotate-180" />
+          {copy.common.backToProducts}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ContactCta lang={lang} />
+</BaseLayout>

@@ -1,0 +1,129 @@
+﻿---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Picture from '../../../components/Picture.astro';
+import Icon from '../../../components/Icon.astro';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import CategoryCard from '../../../components/CategoryCard.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import ContactCta from '../../../components/ContactCta.astro';
+import { ui, route } from '../../../i18n/ui';
+import type { Lang } from '../../../i18n/ui';
+import { categories } from '../../../data/products';
+import { breadcrumbSchema, itemListSchema } from '../../../lib/seo';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'fa' } }, { params: { lang: 'en' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const copy = ui[lang];
+const t = copy.products;
+
+const crumbs = [
+  { name: copy.common.home, path: route(lang) },
+  { name: copy.nav.products, path: route(lang, 'products') },
+];
+
+const listSchema = itemListSchema(
+  lang,
+  copy.seo.products.title,
+  categories.map((category) => ({
+    name: category.name[lang],
+    url: route(lang, `products/${category.slug}`),
+    description: category.short[lang],
+  })),
+);
+---
+<BaseLayout
+  lang={lang}
+  title={copy.seo.products.title}
+  description={copy.seo.products.description}
+  jsonLd={[breadcrumbSchema(lang, crumbs), listSchema]}
+>
+  <section class="border-b border-sand/60 bg-cream-dark/30">
+    <div class="container-page pt-8">
+      <Breadcrumbs lang={lang} items={crumbs} />
+    </div>
+    <div class="container-page grid items-center gap-12 pb-14 pt-10 lg:grid-cols-[1.05fr_0.95fr] lg:pb-16">
+      <div>
+        <p class="eyebrow">
+          <span class="inline-block h-px w-6 bg-clay" aria-hidden="true"></span>
+          {t.hero.eyebrow}
+        </p>
+        <h1 class="mt-5 text-[2.3rem] font-bold leading-[1.35] text-forest-deep sm:text-5xl sm:leading-[1.25]">
+          {t.hero.title}
+        </h1>
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">{t.hero.lead}</p>
+        <div class="mt-8 flex flex-wrap gap-2">
+          {
+            categories.map((category) => (
+              <a
+                href={`#${category.slug}`}
+                class="rounded-full border border-forest/15 bg-white/50 px-3.5 py-1.5 text-xs font-medium text-forest-deep transition-colors hover:border-forest/35 hover:bg-white"
+              >
+                {category.name[lang]}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="overflow-hidden rounded-[2rem] border border-sand/80 shadow-[0_30px_60px_-40px_rgba(18,47,35,0.4)]">
+        <Picture
+          base="/images/aerial"
+          widths={[640, 1100, 1600]}
+          width={1600}
+          height={900}
+          alt={t.hero.imageAlt}
+          sizes="(min-width: 1024px) 44vw, 92vw"
+          class="aspect-[4/3] w-full object-cover lg:aspect-[16/11]"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="container-page pt-14 sm:pt-16">
+    <div class="flex flex-col gap-5 rounded-[1.5rem] border border-olive/25 bg-olive/8 p-6 sm:flex-row sm:items-center sm:p-7">
+      <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/70 text-olive">
+        <Icon name="spark" class="size-5" />
+      </span>
+      <div>
+        <h2 class="text-base font-bold text-forest-deep">{t.note.title}</h2>
+        <p class="mt-1 text-sm leading-relaxed text-muted">{t.note.body}</p>
+      </div>
+      <a
+        href={route(lang, 'contact')}
+        class="inline-flex shrink-0 items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-sm font-medium text-cream transition-colors hover:bg-forest-deep sm:ms-auto"
+      >
+        {copy.common.callUs}
+        <Icon name="arrow" class="icon-directional size-4" />
+      </a>
+    </div>
+  </section>
+
+  <section class="container-page py-14 sm:py-16">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {categories.map((category, index) => <CategoryCard category={category} lang={lang} index={index} />)}
+    </div>
+  </section>
+
+  <section class="bg-cream-dark/50 py-16 sm:py-20">
+    <div class="container-page grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <SectionHeading eyebrow={lang === 'fa' ? 'راهنمای انتخاب' : 'Buying guide'} title={t.howTo.title} />
+      <ol class="space-y-4">
+        {
+          t.howTo.items.map((item, index) => (
+            <li class="flex gap-4 rounded-2xl border border-sand/70 bg-[#fffdf7] p-5">
+              <span class="grid size-9 shrink-0 place-items-center rounded-full bg-forest text-xs font-bold text-cream">
+                {index + 1}
+              </span>
+              <p class="text-sm leading-relaxed text-forest-deep/85">{item}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <ContactCta lang={lang} />
+</BaseLayout>
