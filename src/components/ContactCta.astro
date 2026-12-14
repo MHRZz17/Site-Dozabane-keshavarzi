@@ -1,0 +1,73 @@
+---
+import Picture from './Picture.astro';
+import Icon from './Icon.astro';
+import { ui, route } from '../i18n/ui';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  body?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
+const {
+  lang,
+  title,
+  body,
+  primaryLabel,
+  primaryHref,
+  secondaryLabel,
+  secondaryHref,
+} = Astro.props;
+const copy = ui[lang];
+const data = copy.home.cta;
+---
+<section class="container-page py-16 sm:py-20">
+  <div class="relative overflow-hidden rounded-[2rem] bg-forest-deep">
+    <Picture
+      base="/images/wheat"
+      widths={[640, 1200, 1800]}
+      width={1800}
+      height={1200}
+      alt=""
+      sizes="(min-width: 1280px) 1200px, 100vw"
+      class="absolute inset-0 size-full object-cover opacity-40"
+    />
+    <div class="absolute inset-0 bg-linear-to-r from-forest-deep via-forest-deep/90 to-forest-deep/30 rtl:bg-linear-to-l"></div>
+
+    <div class="relative flex flex-col items-start gap-8 px-6 py-14 sm:px-12 sm:py-16 lg:flex-row lg:items-center lg:justify-between">
+      <div class="max-w-2xl">
+        <p class="eyebrow text-olive-soft">
+          <span class="inline-block h-px w-6 bg-clay" aria-hidden="true"></span>
+          {copy.common.callUs}
+        </p>
+        <h2 class="mt-4 text-3xl font-bold text-cream sm:text-4xl">
+          {title ?? data.title}
+        </h2>
+        <p class="mt-4 max-w-xl text-base leading-relaxed text-cream/75">
+          {body ?? data.body}
+        </p>
+      </div>
+      <div class="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+        <a
+          href={primaryHref ?? route(lang, 'contact')}
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-cream px-6 py-3.5 text-sm font-medium text-forest-deep transition-colors hover:bg-white"
+        >
+          <Icon name="phone" class="size-4" />
+          {primaryLabel ?? data.primary}
+        </a>
+        <a
+          href={secondaryHref ?? route(lang, 'products')}
+          class="inline-flex items-center justify-center gap-2 rounded-full border border-cream/30 px-6 py-3.5 text-sm font-medium text-cream transition-colors hover:border-cream/60 hover:bg-cream/10"
+        >
+          {secondaryLabel ?? data.secondary}
+          <Icon name="arrow" class="icon-directional size-4" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
