@@ -1,0 +1,60 @@
+---
+import { ui } from '../i18n/ui';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  variant?: 'dark' | 'light';
+  compact?: boolean;
+  class?: string;
+}
+
+const { lang, variant = 'dark', compact = false, class: className = '' } = Astro.props;
+const copy = ui[lang];
+const isLight = variant === 'light';
+---
+<a
+  href={`/${lang}/`}
+  class:list={[
+    'group inline-flex items-center gap-3 rounded-lg',
+    className,
+  ]}
+  aria-label={`${copy.site.brandFull} — ${copy.nav.home}`}
+>
+  <span
+    class:list={[
+      'grid size-11 place-items-center rounded-2xl transition-transform duration-300 group-hover:-rotate-3',
+      isLight ? 'bg-cream' : 'bg-forest',
+    ]}
+    aria-hidden="true"
+  >
+    <svg viewBox="0 0 64 64" class="size-9" role="presentation">
+      <path d="M32 51V25" stroke={isLight ? '#1E4B37' : '#F7F2E6'} stroke-width="3.2" stroke-linecap="round"></path>
+      <path d="M32 37c-8.4.4-14.6-4.4-16-13.2 8.6-.9 15 4.3 16 13.2Z" fill={isLight ? '#1E4B37' : '#F7F2E6'}></path>
+      <path d="M32 30.5c.9-8.8 7.2-13.6 16-12.7-1.4 8.8-7.6 13.5-16 12.7Z" fill="#A9B77E"></path>
+      <path d="M25.5 51h13" stroke={isLight ? '#1E4B37' : '#F7F2E6'} stroke-width="3.2" stroke-linecap="round"></path>
+    </svg>
+  </span>
+  <span class="flex flex-col leading-none">
+    <span
+      class:list={[
+        'text-xl font-bold tracking-tight',
+        isLight ? 'text-cream' : 'text-forest-deep',
+        lang === 'en' ? 'font-sans tracking-[0.08em]' : '',
+      ]}
+      >{copy.site.brand}</span
+    >
+    {
+      !compact && (
+        <span
+          class:list={[
+            'mt-1 text-[0.6875rem] font-medium uppercase tracking-[0.22em]',
+            isLight ? 'text-cream/60' : 'text-muted',
+          ]}
+        >
+          {lang === 'fa' ? 'ابزار کشاورزی' : 'AGRI TOOLS'}
+        </span>
+      )
+    }
+  </span>
+</a>
