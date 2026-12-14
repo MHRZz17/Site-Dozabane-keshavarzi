@@ -1,0 +1,179 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { ui, otherLang, switchLangPath, route } from '../i18n/ui';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = ui[lang];
+const target = otherLang(lang);
+const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const targetHref = switchLangPath(pathname, target);
+
+const links = [
+  { key: 'home', href: route(lang), label: copy.nav.home, match: 'home' },
+  { key: 'about', href: route(lang, 'about'), label: copy.nav.about, match: 'about' },
+  { key: 'products', href: route(lang, 'products'), label: copy.nav.products, match: 'products' },
+  { key: 'contact', href: route(lang, 'contact'), label: copy.nav.contact, match: 'contact' },
+] as const;
+
+const isActive = (match: string) => {
+  const path = pathname.replace(/\/$/, '');
+  const base = `/${lang}`;
+  if (match === 'home') return path === base;
+  return path.startsWith(`${base}/${match}`);
+};
+---
+<header class="sticky top-0 z-50 border-b border-sand/70 bg-cream/92 backdrop-blur-md supports-[backdrop-filter]:bg-cream/80">
+  <div class="container-page flex h-20 items-center justify-between gap-3">
+    <Logo lang={lang} />
+
+    <nav class="hidden items-center gap-1 lg:flex" aria-label={copy.nav.menu}>
+      {
+        links.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'relative rounded-lg px-4 py-2.5 text-[0.95rem] transition-colors',
+              isActive(item.match)
+                ? 'font-medium text-forest-deep'
+                : 'text-muted hover:bg-cream-dark/60 hover:text-forest-deep',
+            ]}
+            aria-current={isActive(item.match) ? 'page' : undefined}
+          >
+            {item.label}
+            {isActive(item.match) && (
+              <span class="absolute inset-x-4 -bottom-px h-0.5 rounded-full bg-clay" aria-hidden="true" />
+            )}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <a
+        href={targetHref}
+        hreflang={target}
+        lang={target}
+        class="inline-flex items-center gap-1.5 rounded-full border border-forest/20 px-3 py-2 text-sm font-medium text-forest-deep transition-colors hover:border-forest/40 hover:bg-cream-dark/50"
+        aria-label={copy.common.langAria}
+      >
+        <Icon name="globe" class="size-4" />
+        <span>{copy.common.langShort}</span>
+      </a>
+
+      <a
+        href={`tel:${copy.site.phoneHref}`}
+        class="hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-forest-deep transition-colors hover:bg-cream-dark/60 md:inline-flex"
+        dir="ltr"
+      >
+        <Icon name="phone" class="size-4" />
+        <span>{copy.site.phoneDisplay}</span>
+      </a>
+
+      <a
+        href={route(lang, 'products')}
+        class="hidden items-center gap-2 rounded-full bg-forest px-4 py-2.5 text-sm font-medium text-cream shadow-sm transition-colors hover:bg-forest-deep sm:inline-flex"
+      >
+        {copy.nav.cta}
+        <Icon name="arrow" class="icon-directional size-4" />
+      </a>
+
+      <button
+        type="button"
+        data-menu-button
+        class="inline-flex size-11 items-center justify-center rounded-full border border-forest/15 text-forest-deep transition-colors hover:bg-cream-dark/60 lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label={copy.common.menu}
+      >
+        <svg data-menu-icon="open" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path>
+        </svg>
+        <svg data-menu-icon="close" class="hidden size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="m6 6 12 12"></path><path d="m18 6-12 12"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-sand/70 bg-cream lg:hidden">
+    <nav class="container-page flex flex-col gap-1 py-4" aria-label={copy.nav.menu}>
+      {
+        links.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'rounded-xl px-4 py-3 text-base transition-colors',
+              isActive(item.match)
+                ? 'bg-forest/8 font-medium text-forest-deep'
+                : 'text-muted hover:bg-cream-dark/60 hover:text-forest-deep',
+            ]}
+            aria-current={isActive(item.match) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <div class="mt-3 grid grid-cols-2 gap-2 border-t border-sand/70 pt-4">
+        <a
+          href={`tel:${copy.site.phoneHref}`}
+          class="inline-flex items-center justify-center gap-2 rounded-xl border border-forest/20 px-3 py-3 text-sm font-medium text-forest-deep"
+          dir="ltr"
+        >
+          <Icon name="phone" class="size-4" />
+          {copy.site.phoneDisplay}
+        </a>
+        <a
+          href={targetHref}
+          hreflang={target}
+          lang={target}
+          class="inline-flex items-center justify-center gap-2 rounded-xl border border-forest/20 px-3 py-3 text-sm font-medium text-forest-deep"
+        >
+          <Icon name="globe" class="size-4" />
+          {copy.common.langName}
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const button = document.querySelector('[data-menu-button]');
+    const panel = document.getElementById('mobile-menu');
+    if (!button || !panel) return;
+    const openIcon = button.querySelector('[data-menu-icon="open"]');
+    const closeIcon = button.querySelector('[data-menu-icon="close"]');
+    const copyOpen = button.getAttribute('aria-label') || 'Open menu';
+    const copyClose = document.documentElement.lang === 'fa' ? 'بستن منو' : 'Close menu';
+
+    const setOpen = (open) => {
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', open ? copyClose : copyOpen);
+      panel.classList.toggle('hidden', !open);
+      if (openIcon) openIcon.classList.toggle('hidden', open);
+      if (closeIcon) closeIcon.classList.toggle('hidden', !open);
+    };
+
+    button.addEventListener('click', () => {
+      setOpen(button.getAttribute('aria-expanded') !== 'true');
+    });
+
+    panel.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 1024) setOpen(false);
+    });
+  })();
+</script>
