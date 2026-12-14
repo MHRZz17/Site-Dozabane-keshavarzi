@@ -1,0 +1,184 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Picture from '../../components/Picture.astro';
+import Icon from '../../components/Icon.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ContactCta from '../../components/ContactCta.astro';
+import { ui, route } from '../../i18n/ui';
+import type { Lang } from '../../i18n/ui';
+import { breadcrumbSchema } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'fa' } }, { params: { lang: 'en' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const copy = ui[lang];
+const t = copy.about;
+
+const crumbs = [
+  { name: copy.common.home, path: route(lang) },
+  { name: copy.nav.about, path: route(lang, 'about') },
+];
+---
+<BaseLayout
+  lang={lang}
+  title={copy.seo.about.title}
+  description={copy.seo.about.description}
+  jsonLd={[breadcrumbSchema(lang, crumbs)]}
+>
+  <section class="border-b border-sand/60 bg-cream-dark/30">
+    <div class="container-page pt-8">
+      <Breadcrumbs lang={lang} items={crumbs} />
+    </div>
+    <div class="container-page grid items-center gap-12 pb-14 pt-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pb-20">
+      <div>
+        <p class="eyebrow">
+          <span class="inline-block h-px w-6 bg-clay" aria-hidden="true"></span>
+          {t.hero.eyebrow}
+        </p>
+        <h1 class="mt-5 text-[2.3rem] font-bold leading-[1.35] text-forest-deep sm:text-5xl sm:leading-[1.25]">
+          {t.hero.title}
+        </h1>
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">{t.hero.lead}</p>
+        <div class="mt-8 grid max-w-md grid-cols-3 gap-4 border-t border-forest/10 pt-6">
+          <div>
+            <p class="text-2xl font-bold text-forest">{copy.site.founded}</p>
+            <p class="mt-1 text-xs text-muted">{lang === 'fa' ? 'سال آغاز' : 'Started'}</p>
+          </div>
+          <div>
+            <p class="text-2xl font-bold text-forest">31</p>
+            <p class="mt-1 text-xs text-muted">{lang === 'fa' ? 'استان' : 'Provinces'}</p>
+          </div>
+          <div>
+            <p class="text-2xl font-bold text-forest">480+</p>
+            <p class="mt-1 text-xs text-muted">{lang === 'fa' ? 'فروشنده' : 'Dealers'}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="overflow-hidden rounded-[2rem] border border-sand bg-white/40 shadow-[0_30px_70px_-40px_rgba(18,47,35,0.45)]">
+          <Picture
+            base="/images/about-farmer"
+            widths={[480, 720, 960]}
+            width={960}
+            height={1200}
+            alt={t.hero.imageAlt}
+            sizes="(min-width: 1024px) 40vw, 92vw"
+            class="aspect-[4/5] w-full object-cover"
+          />
+        </div>
+        <div class="absolute -bottom-5 -start-3 rounded-2xl bg-forest px-5 py-4 text-cream shadow-xl sm:-start-6">
+          <p class="text-xs uppercase tracking-[0.18em] text-cream/60">{lang === 'fa' ? 'کارگاه زرسا' : 'Zarsa workshop'}</p>
+          <p class="mt-1 text-sm font-medium">{lang === 'fa' ? 'تهران، شهرک صنعتی گلگون' : 'Golkon Industrial Estate, Tehran'}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section class="container-page py-16 sm:py-24">
+    <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <div>
+        <SectionHeading eyebrow={lang === 'fa' ? 'مسیر ما' : 'Our path'} title={t.story.title} />
+        <div class="mt-8 rounded-[1.5rem] border border-sand/80 bg-[#fffdf7] p-6">
+          <p class="text-sm font-bold text-forest-deep">{t.mission.title}</p>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{t.mission.body}</p>
+        </div>
+      </div>
+      <div class="space-y-5 text-base leading-relaxed text-muted sm:text-[1.0625rem]">
+        {t.story.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="bg-cream-dark/50 py-16 sm:py-24">
+    <div class="container-page">
+      <SectionHeading eyebrow={lang === 'fa' ? 'اصول کار' : 'How we work'} title={t.values.title} />
+      <div class="mt-10 grid gap-5 sm:grid-cols-2">
+        {
+          t.values.items.map((value, index) => (
+            <div class="flex gap-5 rounded-[1.5rem] border border-sand/70 bg-[#fffdf7] p-6 sm:p-7">
+              <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-forest/8 text-forest">
+                <Icon name={(['leaf', 'target', 'shield', 'spark'] as const)[index] ?? 'spark'} class="size-5" />
+              </span>
+              <div>
+                <h3 class="text-lg font-bold text-forest-deep">{value.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-muted">{value.body}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="container-page py-16 sm:py-24">
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+      <div>
+        <SectionHeading eyebrow={lang === 'fa' ? 'تاریخچه' : 'History'} title={t.timeline.title} />
+        <div class="mt-8 overflow-hidden rounded-[1.5rem] border border-sand/80">
+          <Picture
+            base="/images/aerial"
+            widths={[640, 1100, 1600]}
+            width={1600}
+            height={900}
+            alt={lang === 'fa' ? 'ردیف‌های کشت‌شده در مزرعه از نمای بالا' : 'Cultivated crop rows seen from above'}
+            sizes="(min-width: 1024px) 40vw, 92vw"
+            class="aspect-[16/10] w-full object-cover"
+          />
+        </div>
+      </div>
+
+      <ol class="relative space-y-2 before:absolute before:bottom-6 before:top-6 before:start-[1.1rem] before:w-px before:bg-sand sm:before:start-6">
+        {
+          t.timeline.items.map((item, index) => (
+            <li class="relative flex gap-5 pb-7 last:pb-0">
+              <span class="relative z-10 mt-1 grid size-9 shrink-0 place-items-center rounded-full border border-olive/40 bg-cream text-[0.6875rem] font-bold text-forest sm:size-12 sm:text-xs">
+                {index + 1}
+              </span>
+              <div class="rounded-2xl border border-sand/70 bg-white/50 p-5">
+                <div class="flex flex-wrap items-center gap-3">
+                  <span class="rounded-full bg-clay/10 px-2.5 py-0.5 text-xs font-medium text-clay">{item.year}</span>
+                  <h3 class="text-base font-bold text-forest-deep">{item.title}</h3>
+                </div>
+                <p class="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Standards -->
+  <section class="container-page pb-16 sm:pb-24">
+    <div class="rounded-[2rem] bg-forest px-6 py-12 text-cream sm:px-10 sm:py-14">
+      <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div>
+          <p class="eyebrow text-olive-soft">
+            <span class="inline-block h-px w-6 bg-clay" aria-hidden="true"></span>
+            {lang === 'fa' ? 'تعهد ما' : 'Our commitment'}
+          </p>
+          <h2 class="mt-4 text-3xl font-bold text-cream">{t.standards.title}</h2>
+        </div>
+        <ul class="grid gap-4 sm:grid-cols-2">
+          {
+            t.standards.items.map((item) => (
+              <li class="flex items-start gap-3 rounded-xl border border-cream/10 bg-cream/5 p-4 text-sm text-cream/85">
+                <Icon name="check" class="mt-0.5 size-4 shrink-0 text-olive-soft" />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <ContactCta lang={lang} />
+</BaseLayout>
