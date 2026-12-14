@@ -1,0 +1,42 @@
+---
+import Picture from './Picture.astro';
+import Icon from './Icon.astro';
+import type { Category } from '../data/products';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  category: Category;
+  itemIndex: number;
+  lang: Lang;
+}
+
+const { category, itemIndex, lang } = Astro.props;
+const item = category.items[itemIndex];
+const href = `/${lang}/products/${category.slug}/`;
+---
+<a
+  href={href}
+  class="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-sand/80 bg-[#fffdf7] transition-all duration-300 hover:-translate-y-1 hover:border-olive/50 hover:shadow-[0_20px_50px_-28px_rgba(18,47,35,0.4)]"
+>
+  <div class="relative overflow-hidden">
+    <Picture
+      base={`/images/${category.image}`}
+      widths={[480, 800, 1200]}
+      width={1200}
+      height={900}
+      alt={category.imageAlt[lang]}
+      sizes="(min-width: 1024px) 23vw, (min-width: 640px) 45vw, 92vw"
+      class="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+    />
+    <span class="absolute start-3 top-3 rounded-full bg-cream/90 px-2.5 py-1 text-[0.6875rem] font-medium text-forest-deep backdrop-blur">
+      {category.name[lang]}
+    </span>
+  </div>
+  <div class="flex flex-1 flex-col p-5">
+    <h3 class="text-lg font-bold leading-snug text-forest-deep">{item.name[lang]}</h3>
+    <p class="mt-2 flex-1 text-[0.8125rem] leading-relaxed text-muted">{item.spec[lang]}</p>
+    <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-forest">
+      <Icon name="arrow" class="icon-directional size-4 transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
+    </span>
+  </div>
+</a>
