@@ -1,0 +1,67 @@
+---
+import Picture from './Picture.astro';
+import Icon from './Icon.astro';
+import type { Category } from '../data/products';
+import type { Lang } from '../i18n/ui';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  category: Category;
+  lang: Lang;
+  index: number;
+}
+
+const { category, lang, index } = Astro.props;
+const copy = ui[lang];
+const href = `/${lang}/products/${category.slug}/`;
+const accentMap = {
+  forest: 'bg-forest/10 text-forest',
+  olive: 'bg-olive/15 text-olive',
+  clay: 'bg-clay/12 text-clay',
+} as const;
+---
+<a
+  href={href}
+  class="group relative flex flex-col overflow-hidden rounded-[1.75rem] border border-sand/80 bg-[#fffdf7] transition-all duration-300 hover:-translate-y-1 hover:border-olive/50 hover:shadow-[0_24px_60px_-30px_rgba(18,47,35,0.45)]"
+>
+  <div class="relative overflow-hidden">
+    <Picture
+      base={`/images/${category.image}`}
+      widths={[480, 800, 1200]}
+      width={1200}
+      height={900}
+      alt={category.imageAlt[lang]}
+      sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
+      class="aspect-[4/3] w-full object-cover transition-transform duration-700 will-change-transform group-hover:scale-[1.04]"
+    />
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-deep/45 via-forest-deep/0 to-transparent"></div>
+    <span
+      class="absolute start-4 top-4 inline-flex items-center gap-2 rounded-full bg-cream/90 px-3 py-1 text-xs font-medium text-forest-deep backdrop-blur"
+      aria-hidden="true"
+    >
+      <span class="h-1.5 w-1.5 rounded-full bg-clay"></span>
+      {String(index + 1).padStart(2, '0')}
+    </span>
+    <span
+      class:list={[
+        'absolute bottom-4 start-4 grid size-11 place-items-center rounded-2xl backdrop-blur',
+        accentMap[category.accent],
+      ]}
+      aria-hidden="true"
+    >
+      <Icon name={category.icon} class="size-6" />
+    </span>
+  </div>
+
+  <div class="flex flex-1 flex-col p-6">
+    <h3 class="text-xl font-bold text-forest-deep">{category.name[lang]}</h3>
+    <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{category.short[lang]}</p>
+    <span class="mt-5 inline-flex items-center gap-2 text-sm font-medium text-forest">
+      {copy.common.viewCategory}
+      <Icon
+        name="arrow"
+        class="icon-directional size-4 transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
+      />
+    </span>
+  </div>
+</a>
